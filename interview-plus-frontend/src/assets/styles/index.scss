@@ -1,5 +1,5 @@
 /**
- * 全局样式入口
+ * 全局样式入口 - Twitter/X 风格
  */
 @use 'variables' as *;
 
@@ -23,27 +23,78 @@ html {
 body {
   min-height: 100vh;
   color: $text-primary;
-  background-color: $bg-page;
+  background-color: $bg-primary;
 }
 
-// 深色主题样式
+// ==================== 深色主题样式 ====================
 html.dark {
   color-scheme: dark;
 
+  --ip-bg-primary: #{$bg-primary};
+  --ip-bg-secondary: #{$bg-secondary};
+  --ip-bg-tertiary: #{$bg-tertiary};
+  --ip-bg-hover: #{$bg-hover};
+  --ip-border-color: #{$border-color};
+  --ip-text-primary: #{$text-primary};
+  --ip-text-secondary: #{$text-secondary};
+  --ip-primary-color: #{$primary-color};
+
   body {
     color: $text-primary;
-    background-color: $bg-page;
+    background-color: $bg-primary;
   }
+
+  // Element Plus 深色主题覆盖
+  --el-bg-color: #{$bg-primary};
+  --el-bg-color-page: #{$bg-primary};
+  --el-bg-color-overlay: #{$bg-secondary};
+  --el-fill-color: #{$bg-secondary};
+  --el-fill-color-light: #{$bg-tertiary};
+  --el-fill-color-lighter: #{$bg-tertiary};
+  --el-fill-color-blank: #{$bg-primary};
+  --el-border-color: #{$border-color};
+  --el-border-color-light: #{$border-color};
+  --el-border-color-lighter: #{$border-color};
+  --el-text-color-primary: #{$text-primary};
+  --el-text-color-regular: #{$text-primary};
+  --el-text-color-secondary: #{$text-secondary};
+  --el-text-color-placeholder: #{$text-tertiary};
+  --el-color-primary: #{$primary-color};
+  --el-color-primary-light-3: #{rgba($primary-color, 0.7)};
+  --el-color-primary-light-5: #{rgba($primary-color, 0.5)};
+  --el-color-primary-light-7: #{rgba($primary-color, 0.3)};
+  --el-color-primary-light-9: #{rgba($primary-color, 0.1)};
+  --el-color-danger: #{$danger-color};
+  --el-color-success: #{$success-color};
 }
 
-// 浅色主题样式
+// ==================== 浅色主题样式 ====================
 html:not(.dark) {
   color-scheme: light;
 
+  --ip-bg-primary: #{$light-bg-primary};
+  --ip-bg-secondary: #{$light-bg-secondary};
+  --ip-bg-tertiary: #{$light-bg-tertiary};
+  --ip-bg-hover: #{$light-bg-hover};
+  --ip-border-color: #{$light-border-color};
+  --ip-text-primary: #{$light-text-primary};
+  --ip-text-secondary: #{$light-text-secondary};
+  --ip-primary-color: #{$primary-color};
+
   body {
-    color: #303133;
-    background-color: #f5f7fa;
+    color: $light-text-primary;
+    background-color: $light-bg-primary;
   }
+
+  // Element Plus 浅色主题覆盖
+  --el-bg-color: #{$light-bg-primary};
+  --el-bg-color-page: #{$light-bg-secondary};
+  --el-border-color: #{$light-border-color};
+  --el-border-color-light: #{$light-border-color};
+  --el-text-color-primary: #{$light-text-primary};
+  --el-text-color-regular: #{$light-text-primary};
+  --el-text-color-secondary: #{$light-text-secondary};
+  --el-color-primary: #{$primary-color};
 }
 
 // ==================== 链接样式 ====================
@@ -53,14 +104,13 @@ a {
   transition: color $transition-fast;
 
   &:hover {
-    color: $primary-light;
+    text-decoration: underline;
   }
 }
 
 // ==================== 滚动条样式 ====================
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 16px;
 }
 
 ::-webkit-scrollbar-track {
@@ -68,11 +118,15 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(144, 147, 153, 0.3);
-  border-radius: $radius-round;
+  background: $border-color;
+  border: 4px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
 
   &:hover {
-    background: rgba(144, 147, 153, 0.5);
+    background: $text-secondary;
+    border: 4px solid transparent;
+    background-clip: padding-box;
   }
 }
 
@@ -97,14 +151,14 @@ pre {
 code {
   padding: 2px 6px;
   font-size: $font-size-sm;
-  background-color: $bg-card;
+  background-color: var(--ip-bg-secondary);
   border-radius: $radius-sm;
 }
 
 pre {
   padding: $spacing-md;
   overflow-x: auto;
-  background-color: $bg-card;
+  background-color: var(--ip-bg-secondary);
   border-radius: $radius-md;
 
   code {
@@ -114,12 +168,40 @@ pre {
   }
 }
 
-// ==================== 容器 ====================
-.container {
-  width: 100%;
-  max-width: $container-xl;
+// ==================== Twitter三栏布局 ====================
+.twitter-layout {
+  display: flex;
+  max-width: $container-width;
   margin: 0 auto;
-  padding: 0 $spacing-md;
+  min-height: 100vh;
+}
+
+.twitter-sidebar-left {
+  position: sticky;
+  top: 0;
+  width: $sidebar-left-width;
+  height: 100vh;
+  flex-shrink: 0;
+  padding: 0 12px;
+  overflow-y: auto;
+}
+
+.twitter-main {
+  flex: 1;
+  max-width: $content-width;
+  min-width: 0;
+  border-left: 1px solid var(--ip-border-color);
+  border-right: 1px solid var(--ip-border-color);
+}
+
+.twitter-sidebar-right {
+  position: sticky;
+  top: 0;
+  width: $sidebar-right-width;
+  height: 100vh;
+  flex-shrink: 0;
+  padding: 0 24px;
+  overflow-y: auto;
 }
 
 // ==================== 文字截断 ====================
@@ -181,37 +263,114 @@ pre {
 .mr-md { margin-right: $spacing-md; }
 .mr-lg { margin-right: $spacing-lg; }
 
-// ==================== 卡片样式 ====================
-.card {
-  padding: $spacing-lg;
-  background-color: $bg-card;
-  border-radius: $radius-md;
-  transition: box-shadow $transition-base;
-
-  &:hover {
-    box-shadow: $shadow-md;
-  }
+// ==================== Twitter风格卡片 ====================
+.twitter-card {
+  padding: $spacing-md;
+  background-color: var(--ip-bg-primary);
+  border-radius: $radius-lg;
+  border: 1px solid var(--ip-border-color);
+  margin-bottom: $spacing-md;
 }
 
 // ==================== 分隔线 ====================
 .divider {
   height: 1px;
-  margin: $spacing-md 0;
-  background-color: $border-color;
+  background-color: var(--ip-border-color);
 }
 
 // ==================== 页面标题 ====================
-.page-title {
-  margin-bottom: $spacing-lg;
-  font-size: $font-size-2xl;
-  font-weight: 600;
-  color: $text-primary;
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: $header-height;
+  padding: 0 $spacing-md;
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ip-border-color);
+
+  .page-title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: var(--ip-text-primary);
+    margin: 0;
+  }
+
+  .page-subtitle {
+    font-size: $font-size-xs;
+    color: var(--ip-text-secondary);
+    margin: 0;
+  }
 }
 
-.page-subtitle {
-  margin-bottom: $spacing-md;
-  font-size: $font-size-md;
-  color: $text-secondary;
+// ==================== Twitter按钮样式 ====================
+.twitter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  height: 36px;
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  border-radius: $radius-full;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &.twitter-btn-primary {
+    color: #fff;
+    background-color: $primary-color;
+
+    &:hover {
+      background-color: $primary-hover;
+    }
+  }
+
+  &.twitter-btn-outline {
+    color: var(--ip-text-primary);
+    background-color: transparent;
+    border: 1px solid var(--ip-border-color);
+
+    &:hover {
+      background-color: var(--ip-bg-hover);
+    }
+  }
+
+  &.twitter-btn-lg {
+    height: 52px;
+    padding: 0 32px;
+    font-size: $font-size-lg;
+  }
+}
+
+// ==================== 交互按钮 ====================
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: $font-size-xs;
+  color: var(--ip-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    &.action-reply { color: $reply-color; background-color: rgba($reply-color, 0.1); }
+    &.action-retweet { color: $retweet-color; background-color: rgba($retweet-color, 0.1); }
+    &.action-like { color: $like-color; background-color: rgba($like-color, 0.1); }
+    &.action-share { color: $share-color; background-color: rgba($share-color, 0.1); }
+  }
+
+  &.active {
+    &.action-like { color: $like-color; }
+    &.action-retweet { color: $retweet-color; }
+  }
 }
 
 // ==================== 动画 ====================
@@ -234,4 +393,94 @@ pre {
 .slide-fade-leave-to {
   opacity: 0;
   transform: translateY(-10px);
+}
+
+// ==================== 搜索框样式覆盖 ====================
+.twitter-search {
+  .el-input__wrapper {
+    background-color: var(--ip-bg-secondary) !important;
+    border-radius: $radius-full !important;
+    box-shadow: none !important;
+    border: 1px solid transparent !important;
+
+    &:hover, &:focus-within {
+      border-color: $primary-color !important;
+      background-color: transparent !important;
+    }
+  }
+}
+
+// ==================== 侧边栏卡片 ====================
+.sidebar-card {
+  padding: $spacing-md;
+  background-color: var(--ip-bg-secondary);
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-md;
+
+  .sidebar-card-header {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: var(--ip-text-primary);
+    margin-bottom: $spacing-base;
+  }
+}
+
+// ==================== 趋势项 ====================
+.trend-item {
+  padding: $spacing-base $spacing-md;
+  margin: 0 (-$spacing-md);
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: var(--ip-bg-hover);
+  }
+
+  .trend-category {
+    font-size: $font-size-xs;
+    color: var(--ip-text-secondary);
+  }
+
+  .trend-name {
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: var(--ip-text-primary);
+    margin: 2px 0;
+  }
+
+  .trend-count {
+    font-size: $font-size-xs;
+    color: var(--ip-text-secondary);
+  }
+}
+
+// ==================== 推荐用户 ====================
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-base;
+  padding: $spacing-base $spacing-md;
+  margin: 0 (-$spacing-md);
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: var(--ip-bg-hover);
+  }
+
+  .user-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .user-name {
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: var(--ip-text-primary);
+  }
+
+  .user-username {
+    font-size: $font-size-sm;
+    color: var(--ip-text-secondary);
+  }
 }

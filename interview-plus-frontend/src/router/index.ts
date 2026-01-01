@@ -11,13 +11,19 @@ import { useUserStore } from '@/stores/user'
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    component: () => import('@/components/layout/MainLayout.vue'),
+    component: () => import('@/components/layout/AppLayout.vue'),
     children: [
       {
         path: '',
         name: 'Home',
         component: () => import('@/views/Home.vue'),
         meta: { title: '首页' },
+      },
+      {
+        path: 'explore',
+        name: 'Explore',
+        component: () => import('@/views/Explore.vue'),
+        meta: { title: '探索' },
       },
       {
         path: 'article/:id',
@@ -42,6 +48,24 @@ const routes: RouteRecordRaw[] = [
         name: 'UserProfile',
         component: () => import('@/views/user/UserProfile.vue'),
         meta: { title: '用户主页' },
+      },
+      {
+        path: 'notifications',
+        name: 'Notifications',
+        component: () => import('@/views/Notifications.vue'),
+        meta: { title: '通知', requiresAuth: true },
+      },
+      {
+        path: 'messages',
+        name: 'Messages',
+        component: () => import('@/views/Messages.vue'),
+        meta: { title: '消息', requiresAuth: true },
+      },
+      {
+        path: 'bookmarks',
+        name: 'Bookmarks',
+        component: () => import('@/views/Bookmarks.vue'),
+        meta: { title: '收藏', requiresAuth: true },
       },
     ],
   },
@@ -110,6 +134,8 @@ const router = createRouter({
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition
+    } else if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' }
     } else {
       return { top: 0 }
     }
