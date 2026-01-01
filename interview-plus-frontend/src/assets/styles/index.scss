@@ -1,0 +1,237 @@
+/**
+ * 全局样式入口
+ */
+@use 'variables' as *;
+
+// ==================== 重置样式 ====================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  color: $text-primary;
+  background-color: $bg-page;
+}
+
+// 深色主题样式
+html.dark {
+  color-scheme: dark;
+
+  body {
+    color: $text-primary;
+    background-color: $bg-page;
+  }
+}
+
+// 浅色主题样式
+html:not(.dark) {
+  color-scheme: light;
+
+  body {
+    color: #303133;
+    background-color: #f5f7fa;
+  }
+}
+
+// ==================== 链接样式 ====================
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $primary-light;
+  }
+}
+
+// ==================== 滚动条样式 ====================
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(144, 147, 153, 0.3);
+  border-radius: $radius-round;
+
+  &:hover {
+    background: rgba(144, 147, 153, 0.5);
+  }
+}
+
+// ==================== 选择样式 ====================
+::selection {
+  background: rgba($primary-color, 0.3);
+  color: inherit;
+}
+
+// ==================== 图片样式 ====================
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// ==================== 代码样式 ====================
+code,
+pre {
+  font-family: $font-family-mono;
+}
+
+code {
+  padding: 2px 6px;
+  font-size: $font-size-sm;
+  background-color: $bg-card;
+  border-radius: $radius-sm;
+}
+
+pre {
+  padding: $spacing-md;
+  overflow-x: auto;
+  background-color: $bg-card;
+  border-radius: $radius-md;
+
+  code {
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+  }
+}
+
+// ==================== 容器 ====================
+.container {
+  width: 100%;
+  max-width: $container-xl;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+}
+
+// ==================== 文字截断 ====================
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.text-ellipsis-3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+// ==================== Flex布局辅助类 ====================
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+// ==================== 间距辅助类 ====================
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+
+.ml-sm { margin-left: $spacing-sm; }
+.ml-md { margin-left: $spacing-md; }
+.ml-lg { margin-left: $spacing-lg; }
+
+.mr-sm { margin-right: $spacing-sm; }
+.mr-md { margin-right: $spacing-md; }
+.mr-lg { margin-right: $spacing-lg; }
+
+// ==================== 卡片样式 ====================
+.card {
+  padding: $spacing-lg;
+  background-color: $bg-card;
+  border-radius: $radius-md;
+  transition: box-shadow $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+}
+
+// ==================== 分隔线 ====================
+.divider {
+  height: 1px;
+  margin: $spacing-md 0;
+  background-color: $border-color;
+}
+
+// ==================== 页面标题 ====================
+.page-title {
+  margin-bottom: $spacing-lg;
+  font-size: $font-size-2xl;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.page-subtitle {
+  margin-bottom: $spacing-md;
+  font-size: $font-size-md;
+  color: $text-secondary;
+}
+
+// ==================== 动画 ====================
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity $transition-base;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-fade-enter-active,
+.slide-fade-leave-active {
+  transition: all $transition-base;
+}
+
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}

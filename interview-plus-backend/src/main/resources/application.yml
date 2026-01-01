@@ -1,0 +1,210 @@
+# ============================================
+# Interview Plus 应用配置
+# ============================================
+
+server:
+  # 服务端口
+  port: 8080
+  servlet:
+    # 应用上下文路径
+    context-path: /api
+
+spring:
+  # 应用名称
+  application:
+    name: interview-plus
+
+  # 激活的配置文件
+  profiles:
+    active: dev
+
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/interview_plus?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root123456
+    # HikariCP连接池配置
+    hikari:
+      minimum-idle: 5         # 最小空闲连接数
+      maximum-pool-size: 20   # 最大连接数
+      idle-timeout: 30000     # 空闲连接超时时间（毫秒）
+      pool-name: InterviewPlusHikariCP
+      max-lifetime: 1800000   # 连接最大存活时间（毫秒）
+      connection-timeout: 30000  # 连接超时时间（毫秒）
+
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ""
+      database: 0
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 20   # 最大连接数
+          max-wait: -1ms   # 最大等待时间（-1表示无限制）
+          max-idle: 10     # 最大空闲连接
+          min-idle: 5      # 最小空闲连接
+
+  # Jackson配置
+  jackson:
+    # 日期格式化
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    # 序列化配置
+    serialization:
+      # 格式化输出
+      indent-output: false
+      # 忽略null值
+      write-null-map-values: false
+    # 反序列化配置
+    deserialization:
+      # 忽略未知属性
+      fail-on-unknown-properties: false
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      # 是否启用
+      enabled: true
+      # 单个文件最大大小
+      max-file-size: 10MB
+      # 请求最大大小
+      max-request-size: 50MB
+
+# ============================================
+# MyBatis-Plus配置
+# ============================================
+mybatis-plus:
+  # Mapper XML文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体类包路径
+  type-aliases-package: com.interviewplus.module.*.entity
+  # 全局配置
+  global-config:
+    db-config:
+      # 主键策略：雪花算法
+      id-type: ASSIGN_ID
+      # 逻辑删除字段
+      logic-delete-field: deleted
+      # 逻辑删除值
+      logic-delete-value: 1
+      # 逻辑未删除值
+      logic-not-delete-value: 0
+      # 表名前缀
+      table-prefix: t_
+    # 关闭banner
+    banner: false
+  # 配置
+  configuration:
+    # 驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 开启缓存
+    cache-enabled: true
+    # 日志输出
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# ============================================
+# Knife4j (OpenAPI 3) 配置
+# ============================================
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: '全部接口'
+      paths-to-match: '/**'
+      packages-to-scan: com.interviewplus.module
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    swagger-model-name: 实体类列表
+
+# ============================================
+# 日志配置
+# ============================================
+logging:
+  level:
+    root: INFO
+    com.interviewplus: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# ============================================
+# JWT配置
+# ============================================
+jwt:
+  # 密钥（生产环境请使用更复杂的密钥）
+  secret: InterviewPlusSecretKey2024VeryLongAndSecureKeyForJWTTokenGeneration
+  # Token过期时间（毫秒）：7天
+  expiration: 604800000
+  # Token前缀
+  token-prefix: Bearer
+  # Header名称
+  header: Authorization
+  # 刷新Token过期时间（毫秒）：30天
+  refresh-expiration: 2592000000
+
+# ============================================
+# 阿里云配置
+# ============================================
+aliyun:
+  # OSS配置
+  oss:
+    endpoint: oss-cn-hangzhou.aliyuncs.com
+    access-key-id: your-access-key-id
+    access-key-secret: your-access-key-secret
+    bucket-name: interview-plus
+    # 访问域名
+    domain: https://interview-plus.oss-cn-hangzhou.aliyuncs.com
+  # 短信配置
+  sms:
+    access-key-id: your-access-key-id
+    access-key-secret: your-access-key-secret
+    sign-name: InterviewPlus
+    template-code: SMS_123456789
+
+# ============================================
+# 邮件配置
+# ============================================
+spring.mail:
+  host: smtp.qq.com
+  port: 587
+  username: your-email@qq.com
+  password: your-email-password
+  properties:
+    mail:
+      smtp:
+        auth: true
+        starttls:
+          enable: true
+          required: true
+
+# ============================================
+# 应用自定义配置
+# ============================================
+app:
+  # 验证码配置
+  verification-code:
+    # 过期时间（秒）
+    expire-seconds: 300
+    # 长度
+    length: 6
+  # 文章配置
+  article:
+    # 摘要最大长度
+    summary-max-length: 200
+    # 每页默认条数
+    page-size: 10
+  # 评论配置
+  comment:
+    # 每页默认条数
+    page-size: 20

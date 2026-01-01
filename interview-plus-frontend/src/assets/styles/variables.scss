@@ -1,0 +1,118 @@
+/**
+ * 全局SCSS变量
+ *
+ * 定义主题颜色、字体、间距等变量
+ */
+
+// ==================== 颜色变量 ====================
+// 主色
+$primary-color: #409eff;
+$primary-light: #66b1ff;
+$primary-dark: #3a8ee6;
+
+// 功能色
+$success-color: #67c23a;
+$warning-color: #e6a23c;
+$danger-color: #f56c6c;
+$info-color: #909399;
+
+// 文本颜色（深色主题）
+$text-primary: #e5eaf3;
+$text-regular: #cfd3dc;
+$text-secondary: #a3a6ad;
+$text-placeholder: #8d9095;
+$text-disabled: #6c6e72;
+
+// 边框颜色
+$border-color: #4c4d4f;
+$border-light: #414243;
+$border-dark: #58585b;
+
+// 背景色（深色主题）
+$bg-color: #141414;
+$bg-page: #0a0a0a;
+$bg-card: #1d1e1f;
+$bg-hover: #262727;
+$bg-active: #2c2c2c;
+
+// ==================== 字体变量 ====================
+// 字体族
+$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+  Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+$font-family-mono: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, Courier,
+  monospace;
+
+// 字体大小
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-base: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-2xl: 24px;
+$font-size-3xl: 30px;
+
+// 行高
+$line-height-sm: 1.4;
+$line-height-base: 1.6;
+$line-height-lg: 1.8;
+
+// ==================== 间距变量 ====================
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-base: 12px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-2xl: 48px;
+
+// ==================== 圆角变量 ====================
+$radius-sm: 4px;
+$radius-base: 6px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-round: 9999px;
+
+// ==================== 阴影变量 ====================
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+$shadow-base: 0 2px 4px rgba(0, 0, 0, 0.2);
+$shadow-md: 0 4px 8px rgba(0, 0, 0, 0.2);
+$shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+$shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.2);
+
+// ==================== 过渡动画 ====================
+$transition-fast: 0.15s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// ==================== 布局变量 ====================
+// 容器宽度
+$container-sm: 640px;
+$container-md: 768px;
+$container-lg: 1024px;
+$container-xl: 1280px;
+$container-2xl: 1536px;
+
+// 导航栏高度
+$header-height: 60px;
+
+// 侧边栏宽度
+$sidebar-width: 240px;
+$sidebar-collapsed-width: 64px;
+
+// ==================== 断点 ====================
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// ==================== Z-index ====================
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
